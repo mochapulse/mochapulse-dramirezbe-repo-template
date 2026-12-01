@@ -32,7 +32,7 @@ Use this skill to review or prepare branches, commits, pull requests, versions, 
 
 ## Versioning
 
-- **VERSION file.** Every repository must have a `VERSION` file at its root. It is the single source of truth for the version, tags, and releases. It contains one line with a [Semantic Versioning](https://semver.org) number without a `v` prefix, for example `1.4.2`. If the file is missing, create it as part of the current change: start from the latest `v*` tag, or `0.1.0` if there is none.
+- **VERSION file.** Every repository must have a `VERSION` file at its root. It is the single source of truth for the version, tags, and releases. It contains one line with a [Semantic Versioning](https://semver.org) number without a `v` prefix, for example `1.4.2`. If the file is missing, create it as part of the current change: start from the latest `v*` tag, or `0.0.1` if there is none.
 - **Bumps.** Change `VERSION` only through a branch and pull request, with a commit such as `chore(release): bump version to 1.5.0`. Increment MAJOR for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible fixes. Before `1.0.0`, a breaking change increments MINOR. Other files that declare a version must match `VERSION`.
 - **Tags.** After the pull request is merged, create an annotated tag `v<VERSION>` on the resulting `main` commit. Never move, reuse, or delete a published tag; publish a new version instead.
 - **Releases.** Create each release from its tag, using the same `v<VERSION>` name. Tag and publish only when the request includes releasing.
