@@ -40,7 +40,9 @@ conventions win; never migrate layout, tools, or language unless asked.
   write the real `~/.<program>`. The `paths` module honors a `<PROGRAM>_HOME` environment variable
   (for example `ITEMS_API_HOME`); tests set it to a temporary directory and manual runs point it at
   a temporary or git-ignored folder. Exercise the real `~/.<program>` only when the program is
-  ready, or mature enough, for production, and say so explicitly in the plan or the task. Small
+  ready, or mature enough, for production, and say so explicitly in the plan or the task. A
+  published GitHub release (see [dramirezbe-git-flow](../dramirezbe-git-flow/SKILL.md)) is enough
+  to treat the released version as mature; before the first release, assume it is not. Small
   development tasks and their acceptance criteria never need it.
 - **Logger.** Use the logger in `assets/` and never `print` or bare `console.log`. Copy it into
   `config/` and use it as `log = get_logger(__name__)` or `getLogger("<package>.<module>")`. Output:
