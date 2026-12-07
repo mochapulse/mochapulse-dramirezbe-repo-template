@@ -23,6 +23,7 @@ INITIAL_VERSION="0.0.1"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 TEMPLATE_FILES=(
+  ".claude/agents/.gitkeep"
   ".agents/roles/dramirezbe-agents-explorer.md"
   ".agents/roles/dramirezbe-agents-implementer.md"
   ".agents/roles/dramirezbe-agents-reviewer.md"

@@ -6,7 +6,15 @@ Source: https://code.claude.com/docs/en/sub-agents (checked 2026-12-07).
 
 - Project: `.claude/agents/<name>.md` (scanned recursively; identity comes from `name`).
 - User: `~/.claude/agents/<name>.md`. Project wins over user on a name clash.
-- Edits are picked up within seconds, without a restart.
+- Edits to existing agent files are picked up within seconds, without a restart.
+- **Registration needs a restart in one case.** Observed on v2.1.332: when `.claude/agents/` did not
+  exist when the session started, agent files written during the session are not registered, and
+  the Agent tool answers `Agent type '<name>' not found`. The installer creates the directory (with
+  a `.gitkeep`) so this should not happen in installed repositories. If it still happens, ask the
+  user to restart Claude Code in the repository (the files persist) and rerun the skill; never
+  replace a missing role with a generic agent.
+- Models are passed per spawn, so the files carry `model: inherit` and do not change between
+  sessions. Regenerate them only when `.agents/roles/` changed.
 
 ## File format
 

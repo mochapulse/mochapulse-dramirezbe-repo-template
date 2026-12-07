@@ -61,7 +61,10 @@ Before the first delegation of the session:
    source of truth: copy each role's body unchanged, translate its frontmatter (`profile`,
    `isolation`) as the reference says, and apply the chosen models the way the reference says
    (per spawn where the platform allows it, in the file otherwise). Never edit the roles to suit a
-   platform; if a role needs a change, change it in `.agents/roles/` and regenerate.
+   platform; if a role needs a change, change it in `.agents/roles/` and regenerate. Some
+   platforms only register agent files that existed when the session started (see the reference):
+   if a spawn reports an unknown agent type, ask the user to restart the session and rerun this
+   skill, and do not substitute a generic agent.
 
 4. **Check the prerequisites** the reference lists (for example the pi extension, or permission to
    work in `/tmp/dramirezbe-agents/`) and tell the user about anything missing before starting.
