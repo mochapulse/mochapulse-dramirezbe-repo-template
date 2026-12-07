@@ -26,7 +26,9 @@ tests/
 - Commands: `uv sync`, `uv run <package>`, `uv run pytest`, `uv run ruff check`, `uv run mypy`.
   Deploy with `uv sync --frozen --no-dev`.
 - Program data lives in `~/.<package>`; call `paths.ensure_dirs()` once at startup. Never create
-  directories at import time.
+  directories at import time. Until the program is production-ready, tests and manual runs set
+  `<PACKAGE>_HOME` to a temporary directory (in pytest: `monkeypatch.setenv` with `tmp_path` in a
+  `conftest.py` fixture), so they never touch the real home.
 - Type hints everywhere and Google-style docstrings. Paths and settings from `config/`, secrets from
   `.env` (git-ignored; `.env.example` committed).
 - No `sys.path` edits. Import with the package name, for example `from <package>.hal.port import Port`.

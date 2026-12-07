@@ -23,6 +23,7 @@ src/<package>/
   `declare const __APP_VERSION__: string;`.
 - Commands: `pnpm install`, `pnpm -r test`, `pnpm exec tsc --noEmit`, `pnpm exec vite build`.
 - A Node program keeps its data in `~/.<package>`; call `ensureDirs()` once at startup. Browser
-  code stores nothing on disk.
+  code stores nothing on disk. Until the program is production-ready, tests and manual runs set
+  `<PACKAGE>_HOME` to a temporary directory, so they never touch the real home.
 - TSDoc on exported symbols. No `any` without a comment explaining why.
 - `logger.ts` imports `./runtime.ts`: always create it beside the logger.

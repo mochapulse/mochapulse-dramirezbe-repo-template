@@ -36,6 +36,12 @@ conventions win; never migrate layout, tools, or language unless asked.
   project-local `.<program>/` folder, use `~/.<program>-config` for the global home. It does not
   apply to Docker, where data lives in volumes, or to systemd daemons, whose home is the service
   user's.
+- **Real home only when mature.** Tests, checks and manual runs during development never create or
+  write the real `~/.<program>`. The `paths` module honors a `<PROGRAM>_HOME` environment variable
+  (for example `ITEMS_API_HOME`); tests set it to a temporary directory and manual runs point it at
+  a temporary or git-ignored folder. Exercise the real `~/.<program>` only when the program is
+  ready, or mature enough, for production, and say so explicitly in the plan or the task. Small
+  development tasks and their acceptance criteria never need it.
 - **Logger.** Use the logger in `assets/` and never `print` or bare `console.log`. Copy it into
   `config/` and use it as `log = get_logger(__name__)` or `getLogger("<package>.<module>")`. Output:
   `[YYYY-MM-DD HH:MM:SS.mmm] LEVEL name.func message` on stderr, colors off with `NO_COLOR`. For
