@@ -1,0 +1,5 @@
+# Subagent files generated per session from .agents/roles/ (dramirezbe-agents-orchestrator)
+.claude/agents/dramirezbe-agents-*.md
+.codex/agents/dramirezbe-agents-*.toml
+.opencode/agents/dramirezbe-agents-*.md
+.pi/agents/dramirezbe-agents-*.md
