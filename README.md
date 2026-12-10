@@ -10,6 +10,8 @@ Run this inside the target repository (`git init` first if the folder is not one
 curl -fsSL https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/main/installation/install.sh | bash
 ```
 
+It installs the latest published release.
+
 Then review the changes with `git status` and `git diff`, and start your agent in that repository.
 
 Run the same command again to update. Updated template files keep their previous version as

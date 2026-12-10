@@ -10,15 +10,18 @@
 #   outside the block is left untouched.
 # - VERSION is created only when missing.
 #
+# By default it installs the latest published release, using that release's own installer.
+#
 # Usage, from anywhere inside the target repository:
 #   curl -fsSL https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/main/installation/install.sh | bash
 #
-# TEMPLATE_BASE_URL overrides the download source (for forks, branches, or local tests), for
-# example .../mochapulse-dramirezbe-repo-template/<branch> or file:///path/to/template.
+# TEMPLATE_BASE_URL overrides the download source (for a specific tag or branch, forks, or local
+# tests), for example .../mochapulse-dramirezbe-repo-template/<ref> or file:///path/to/template.
 
 set -euo pipefail
 
-BASE_URL="${TEMPLATE_BASE_URL:-https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/main}"
+REPO="mochapulse/mochapulse-dramirezbe-repo-template"
+BASE_URL="${TEMPLATE_BASE_URL:-}"
 INITIAL_VERSION="0.0.1"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
@@ -104,6 +107,23 @@ download() {
 
 begin_mark() { if [ "$1" = "hash" ]; then echo "# BEGIN dramirezbe-template"; else echo "<!-- BEGIN dramirezbe-template -->"; fi; }
 end_mark() { if [ "$1" = "hash" ]; then echo "# END dramirezbe-template"; else echo "<!-- END dramirezbe-template -->"; fi; }
+
+# Runs the installer of the latest release, so its file list always matches the files it downloads.
+install_latest_release() {
+  local url tag base
+  # GitHub redirects /releases/latest to /releases/tag/<tag>; no API token or rate limit involved.
+  url="$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest")" ||
+    die "could not look up the latest release of $REPO"
+  case "$url" in
+    */releases/tag/*) tag="${url##*/}" ;;
+    *) die "$REPO has no published release" ;;
+  esac
+  base="https://raw.githubusercontent.com/$REPO/$tag"
+  curl -fsSL "$base/installation/install.sh" -o "$TMP_DIR/install.sh" ||
+    die "could not download the installer of release $tag"
+  printf 'Using release %s\n' "$tag"
+  TEMPLATE_BASE_URL="$base" bash "$TMP_DIR/install.sh"
+}
 
 # Template-owned file: create, keep if identical, or update with a backup.
 install_template_file() {
@@ -196,6 +216,11 @@ main() {
 
   TMP_DIR="$(mktemp -d)"
   trap cleanup EXIT
+
+  if [ -z "$BASE_URL" ]; then
+    install_latest_release
+    return
+  fi
 
   # Download everything first so a network failure leaves the repository untouched.
   local file entry target source style
