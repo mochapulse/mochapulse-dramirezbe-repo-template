@@ -260,6 +260,11 @@ For each finished task, create a separate review workstation fixed at the task's
 Never pass the implementer's report, your own summary, hints about what to check, or the verdict
 you expect. Never launch the reviewer as a fork or with access to this conversation.
 
+**Record every round in the plan.** As soon as a reviewer reports, add a line under
+`Evidence and outstanding work`: task, round, commit range, verdict and one short sentence per
+blocker or major finding. Commit it on the plan branch before acting on the verdict, so the history
+survives if the session ends.
+
 Treat the verdict as final for this round:
 
 - `PASS`: the task can be integrated.
@@ -285,7 +290,7 @@ Report each verdict to the user as the reviewer wrote it. Do not soften, reinter
    merge. Do not resolve product code yourself.
 2. After the last wave, launch one final reviewer on the whole plan: all task IDs and the range
    `<main-sha>..<plan-branch-head>`, so that tasks that pass alone but fail together are caught.
-3. Update the ODD plan: check off verified tasks, record the evidence and the reviewer verdicts.
+3. Update the ODD plan: check off verified tasks and record the evidence and the final verdict.
 4. Remove the workstations of integrated tasks (`git worktree remove`). Never delete branches.
 5. Report to the user: what changed, the verdicts, what remains. Push, pull requests and merges to
    `main` follow dramirezbe-git-flow and happen only when the user asks.
@@ -303,5 +308,7 @@ Report each verdict to the user as the reviewer wrote it. Do not soften, reinter
 - Subagents never push. Only you integrate, and only locally until the user asks for more.
 - Keep each subagent's input minimal and specific. More context is not better context.
 - Never let a reviewer see your reasoning, the user conversation or an implementer report.
+- When you offer the user options, recommend exactly one, list it first and mark it as
+  recommended. Do not argue for a different one afterwards.
 - Stop and ask the user when the plan must change, when a task fails review twice, or when an
   action is destructive, publishes something, or needs hardware or credentials.

@@ -19,6 +19,10 @@ Source: https://code.claude.com/docs/en/sub-agents (checked 2026-12-07).
   { "attribution": { "commit": "", "pr": "" } }
   ```
 
+  This is a project setting that belongs in the repository: commit it by itself on the plan branch
+  (`chore(claude): disable commit attribution`) when you create that branch in step 6, so it does not
+  stay untracked. Tell the user.
+
   Then ask the user to restart Claude Code in the repository and run the skill again, and stop there
   until they do. If they decline, continue and do not ask again in this session. Never change the
   setting without their agreement. An empty string removes that line; the older
