@@ -19,7 +19,7 @@ The subagent flow is made of:
 
 Branch: feat/agents-orchestrator
 Plan revision: 1
-Implementation authorization: pending
+Implementation authorization: approved for revision 1
 
 ### Goal and scope
 
@@ -91,7 +91,7 @@ Proposed decisions (change them before approving if you disagree):
 
 ### Task checklist
 
-- [ ] T1 — Orchestrator skill. In both copies of `SKILL.md`: F1 (the platform-reported column is
+- [x] T1 — Orchestrator skill. In both copies of `SKILL.md`: F1 (the platform-reported column is
   filled only from what the platform shows, never from the requested value), F2 (per-wave cycle:
   implementation exploration → workstations → implementers), F3 (the orchestrator's own commits
   follow the history's trailer style), F4 (absolute paths for the orchestrator too), F7 (task
@@ -102,7 +102,7 @@ Proposed decisions (change them before approving if you disagree):
   Depends on: none
   Touches: .agents/skills/dramirezbe-agents-orchestrator/SKILL.md,
   .claude/skills/dramirezbe-agents-orchestrator/SKILL.md
-- [ ] T2 — Claude Code reference and implementer role. F3: the verified attribution setting as an
+- [x] T2 — Claude Code reference and implementer role. F3: the verified attribution setting as an
   optional prerequisite in `references/claude-code.md`, and the implementer's trailer rule stating
   that repository history wins over platform defaults; F1: where the subagent's model is shown;
   F12: launch the orchestrator from the repository it works on, never from another project.
@@ -112,13 +112,13 @@ Proposed decisions (change them before approving if you disagree):
   Touches: .agents/skills/dramirezbe-agents-orchestrator/references/claude-code.md,
   .claude/skills/dramirezbe-agents-orchestrator/references/claude-code.md,
   .agents/roles/dramirezbe-agents-implementer.md
-- [ ] T3 — Stack skill. F5 and F6 as decided above.
+- [x] T3 — Stack skill. F5 and F6 as decided above.
   Criterion: `SKILL.md` and `references/web.md` state the library preference and the SQLite
   default; the placeholder rule has no contradiction left (search for "unedited" / "unchanged");
   the two copies are identical.
   Depends on: none
   Touches: .agents/skills/dramirezbe-stack/, .claude/skills/dramirezbe-stack/
-- [ ] T4 — Installer gitignore block. F10.
+- [x] T4 — Installer gitignore block. F10.
   Criterion: a fresh install into an empty repository ignores `.atl/` and `lancedb/`
   (`git status --ignored`); re-running the installer reports the block as refreshed once, then kept.
   Depends on: none
@@ -135,5 +135,21 @@ Proposed decisions (change them before approving if you disagree):
 
 ### Evidence and outstanding work
 
-Not started. Test evidence so far: `/tmp/dramirezbe-flow-demo` (branch `feat/items-crud`, plan
+2026-12-10, T1–T4 implemented in the working tree.
+
+| Task | Evidence |
+|---|---|
+| T1 | F1: step 0.5, "Fill the `Platform-reported` column only with...". F2: diagram, per-wave note, steps 4 and 5 swapped. F3 and F4: two new items under Rules. F7: step 2, "Every code task's criterion includes...". F8: step 7, "Changing a task's boundary". F9: step 8, "Major findings on a `PASS`". F11: step 6.1. `diff -r` of both skill copies: identical. |
+| T2 | `attribution` setting and subagent `CLAUDE.md` loading checked against code.claude.com/docs (`settings-reference`, `sub-agents`) on 2026-12-10; URLs and date are in the reference. F1, F3, F12 covered; implementer trailer rule updated. Reference copies identical. |
+| T3 | Library preference and SQLModel + Alembic default in `SKILL.md` and `references/web.md`. Search for "unedited" / "unchanged" / "without edits": the only remaining rule excepts placeholders; the `logger.ts` header was fixed too. `diff -r`: identical. |
+| T4 | Installer run with `TEMPLATE_BASE_URL=file://` in scratch repositories: fresh install ignores `.atl/` and `lancedb/`; upgrading from the previous version reports the block as refreshed, a second run as kept. |
+
+Added on user request (2026-12-10): on Claude Code the orchestrator suggests removing the commit
+attribution and, if the user agrees, writes the setting and asks for a restart (step 0.4 and the
+Claude Code reference).
+
+Outstanding: T5. It needs this branch committed and pushed, then an interactive orchestrator session
+in a new repository.
+
+Earlier test evidence: `/tmp/dramirezbe-flow-demo` (branch `feat/items-crud`, plan
 `odd/items-api/crud/2026-12-07_14-27_items-crud.md` with its evidence table).
