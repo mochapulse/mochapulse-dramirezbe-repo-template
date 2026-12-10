@@ -30,11 +30,11 @@ Markdown with YAML frontmatter; the body is appended to the child's system promp
 
 ```markdown
 ---
-name: dramirezbe-agents-reviewer
+name: drbe-agents-reviewer
 description: <copy from the role>
 tools: read, grep, find, ls, bash
 ---
-<body of .agents/roles/dramirezbe-agents-reviewer.md>
+<body of .agents/roles/drbe-agents-reviewer.md>
 ```
 
 | Role field | pi |
@@ -70,7 +70,7 @@ Set `cwd` to the task's workstation so the child runs inside it. Each child's ou
 
 The `subagent` tool's details show each child's usage and model, and the child's JSON events
 include the `bash` call. Run the three roles with one parallel call:
-`{ tasks: [{ agent: "dramirezbe-agents-explorer", task: "DRY-RUN: ..." }, ...], agentScope: "both" }`.
+`{ tasks: [{ agent: "drbe-agents-explorer", task: "DRY-RUN: ..." }, ...], agentScope: "both" }`.
 
 ## Skills
 

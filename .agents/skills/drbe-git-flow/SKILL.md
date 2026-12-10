@@ -1,5 +1,5 @@
 ---
-name: dramirezbe-git-flow
+name: drbe-git-flow
 description: "Trigger: create a branch, commit, push, open, check, or merge a PR, bump a version, tag, or release. Branch from main, merge back into main, use scoped commit subjects, and track the version in the VERSION file. Apply even when Git Flow is not named. Skip non-Git reviews and Git explanations."
 when_to_use: >-
   Load this skill before preparing or checking a Git operation or a release in

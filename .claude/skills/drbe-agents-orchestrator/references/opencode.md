@@ -25,12 +25,12 @@ permissions:
     resource: "*"
     effect: deny
 ---
-<body of .agents/roles/dramirezbe-agents-reviewer.md>
+<body of .agents/roles/drbe-agents-reviewer.md>
 ```
 
 | Role field | OpenCode |
 |---|---|
-| `name` | The filename (`dramirezbe-agents-reviewer.md`); `name:` in frontmatter is optional. |
+| `name` | The filename (`drbe-agents-reviewer.md`); `name:` in frontmatter is optional. |
 | `profile: read-only` | `permissions`: `edit` deny. Keep `shell` allowed for read-only commands, or set it to `ask`. |
 | `profile: read-only+run` | `permissions`: `edit` deny, `shell` allow. |
 | `profile: full` | No `permissions` (inherits), or allow `edit` and `shell` explicitly. |
@@ -51,7 +51,7 @@ fields (`tools`, `permission`, `prompt`, `temperature`, `maxSteps`).
 ## Launching and parallelism
 
 - Subagents run through the `subagent` tool, in fresh child sessions in the background; the parent
-  gets a report when each child goes idle. Ask in plain language: "Use dramirezbe-agents-explorer
+  gets a report when each child goes idle. Ask in plain language: "Use drbe-agents-explorer
   to ...".
 - To restrict which agents the orchestrator may launch, use a `subagent` permission rule on the
   primary agent.
@@ -64,5 +64,5 @@ the file, the session did not reload the edited agent file; restart OpenCode and
 ## Workstations outside the project
 
 - Not verified: how OpenCode V2 permissions treat paths outside the project. Expect a prompt the
-  first time a subagent works in `/tmp/dramirezbe-agents/`, and allow it for the session.
+  first time a subagent works in `/tmp/drbe-agents/`, and allow it for the session.
 - Use absolute paths or `git -C <workstation>` in every command.

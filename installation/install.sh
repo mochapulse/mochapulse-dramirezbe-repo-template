@@ -2,13 +2,15 @@
 # Installs or updates the template's agent instructions, skills and subagent roles in an
 # existing git repository. Safe to run again: unchanged files are reported as "kept".
 #
-# - Template files (the dramirezbe-* skills and the dramirezbe-agents-* roles) are created when
+# - Template files (the drbe-* skills and the drbe-agents-* roles) are created when
 #   missing and updated when they differ. The previous version is kept next to it as
 #   <file>.bak-<timestamp>, so local edits are never lost.
 # - Shared files (AGENTS.md, CLAUDE.md, .gitignore) are never replaced. The template content goes
 #   in a marked block: appended the first time, refreshed in place on later runs. Everything
 #   outside the block is left untouched.
 # - VERSION is created only when missing.
+# - Installs made under the old "dramirezbe" names are migrated: old files are renamed to
+#   <file>.bak-<timestamp> and the old block markers are renamed.
 #
 # By default it installs the latest published release, using that release's own installer.
 #
@@ -27,63 +29,63 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 
 TEMPLATE_FILES=(
   ".claude/agents/.gitkeep"
-  ".agents/roles/dramirezbe-agents-explorer.md"
-  ".agents/roles/dramirezbe-agents-implementer.md"
-  ".agents/roles/dramirezbe-agents-reviewer.md"
-  ".agents/skills/dramirezbe-agents-orchestrator/SKILL.md"
-  ".agents/skills/dramirezbe-agents-orchestrator/references/claude-code.md"
-  ".agents/skills/dramirezbe-agents-orchestrator/references/codex.md"
-  ".agents/skills/dramirezbe-agents-orchestrator/references/opencode.md"
-  ".agents/skills/dramirezbe-agents-orchestrator/references/pi.md"
-  ".claude/skills/dramirezbe-agents-orchestrator/SKILL.md"
-  ".claude/skills/dramirezbe-agents-orchestrator/references/claude-code.md"
-  ".claude/skills/dramirezbe-agents-orchestrator/references/codex.md"
-  ".claude/skills/dramirezbe-agents-orchestrator/references/opencode.md"
-  ".claude/skills/dramirezbe-agents-orchestrator/references/pi.md"
-  ".agents/skills/dramirezbe-ODD-methodology/SKILL.md"
-  ".agents/skills/dramirezbe-git-flow/SKILL.md"
-  ".agents/skills/dramirezbe-stack/SKILL.md"
-  ".agents/skills/dramirezbe-stack/assets/cpp/.clangd"
-  ".agents/skills/dramirezbe-stack/assets/cpp/CMakeLists.txt"
-  ".agents/skills/dramirezbe-stack/assets/cpp/CMakePresets.json"
-  ".agents/skills/dramirezbe-stack/assets/deploy/app.service"
-  ".agents/skills/dramirezbe-stack/assets/deploy/compose.yaml"
-  ".agents/skills/dramirezbe-stack/assets/python/logger.py"
-  ".agents/skills/dramirezbe-stack/assets/python/paths.py"
-  ".agents/skills/dramirezbe-stack/assets/python/pyproject.toml"
-  ".agents/skills/dramirezbe-stack/assets/python/runtime.py"
-  ".agents/skills/dramirezbe-stack/assets/typescript/logger.ts"
-  ".agents/skills/dramirezbe-stack/assets/typescript/paths.ts"
-  ".agents/skills/dramirezbe-stack/assets/typescript/runtime.ts"
-  ".agents/skills/dramirezbe-stack/assets/typescript/tsconfig.json"
-  ".agents/skills/dramirezbe-stack/assets/typescript/vite.config.ts"
-  ".agents/skills/dramirezbe-stack/references/cpp.md"
-  ".agents/skills/dramirezbe-stack/references/deploy.md"
-  ".agents/skills/dramirezbe-stack/references/python.md"
-  ".agents/skills/dramirezbe-stack/references/typescript.md"
-  ".agents/skills/dramirezbe-stack/references/web.md"
-  ".claude/skills/dramirezbe-ODD-methodology/SKILL.md"
-  ".claude/skills/dramirezbe-git-flow/SKILL.md"
-  ".claude/skills/dramirezbe-stack/SKILL.md"
-  ".claude/skills/dramirezbe-stack/assets/cpp/.clangd"
-  ".claude/skills/dramirezbe-stack/assets/cpp/CMakeLists.txt"
-  ".claude/skills/dramirezbe-stack/assets/cpp/CMakePresets.json"
-  ".claude/skills/dramirezbe-stack/assets/deploy/app.service"
-  ".claude/skills/dramirezbe-stack/assets/deploy/compose.yaml"
-  ".claude/skills/dramirezbe-stack/assets/python/logger.py"
-  ".claude/skills/dramirezbe-stack/assets/python/paths.py"
-  ".claude/skills/dramirezbe-stack/assets/python/pyproject.toml"
-  ".claude/skills/dramirezbe-stack/assets/python/runtime.py"
-  ".claude/skills/dramirezbe-stack/assets/typescript/logger.ts"
-  ".claude/skills/dramirezbe-stack/assets/typescript/paths.ts"
-  ".claude/skills/dramirezbe-stack/assets/typescript/runtime.ts"
-  ".claude/skills/dramirezbe-stack/assets/typescript/tsconfig.json"
-  ".claude/skills/dramirezbe-stack/assets/typescript/vite.config.ts"
-  ".claude/skills/dramirezbe-stack/references/cpp.md"
-  ".claude/skills/dramirezbe-stack/references/deploy.md"
-  ".claude/skills/dramirezbe-stack/references/python.md"
-  ".claude/skills/dramirezbe-stack/references/typescript.md"
-  ".claude/skills/dramirezbe-stack/references/web.md"
+  ".agents/roles/drbe-agents-explorer.md"
+  ".agents/roles/drbe-agents-implementer.md"
+  ".agents/roles/drbe-agents-reviewer.md"
+  ".agents/skills/drbe-agents-orchestrator/SKILL.md"
+  ".agents/skills/drbe-agents-orchestrator/references/claude-code.md"
+  ".agents/skills/drbe-agents-orchestrator/references/codex.md"
+  ".agents/skills/drbe-agents-orchestrator/references/opencode.md"
+  ".agents/skills/drbe-agents-orchestrator/references/pi.md"
+  ".claude/skills/drbe-agents-orchestrator/SKILL.md"
+  ".claude/skills/drbe-agents-orchestrator/references/claude-code.md"
+  ".claude/skills/drbe-agents-orchestrator/references/codex.md"
+  ".claude/skills/drbe-agents-orchestrator/references/opencode.md"
+  ".claude/skills/drbe-agents-orchestrator/references/pi.md"
+  ".agents/skills/drbe-ODD-methodology/SKILL.md"
+  ".agents/skills/drbe-git-flow/SKILL.md"
+  ".agents/skills/drbe-stack/SKILL.md"
+  ".agents/skills/drbe-stack/assets/cpp/.clangd"
+  ".agents/skills/drbe-stack/assets/cpp/CMakeLists.txt"
+  ".agents/skills/drbe-stack/assets/cpp/CMakePresets.json"
+  ".agents/skills/drbe-stack/assets/deploy/app.service"
+  ".agents/skills/drbe-stack/assets/deploy/compose.yaml"
+  ".agents/skills/drbe-stack/assets/python/logger.py"
+  ".agents/skills/drbe-stack/assets/python/paths.py"
+  ".agents/skills/drbe-stack/assets/python/pyproject.toml"
+  ".agents/skills/drbe-stack/assets/python/runtime.py"
+  ".agents/skills/drbe-stack/assets/typescript/logger.ts"
+  ".agents/skills/drbe-stack/assets/typescript/paths.ts"
+  ".agents/skills/drbe-stack/assets/typescript/runtime.ts"
+  ".agents/skills/drbe-stack/assets/typescript/tsconfig.json"
+  ".agents/skills/drbe-stack/assets/typescript/vite.config.ts"
+  ".agents/skills/drbe-stack/references/cpp.md"
+  ".agents/skills/drbe-stack/references/deploy.md"
+  ".agents/skills/drbe-stack/references/python.md"
+  ".agents/skills/drbe-stack/references/typescript.md"
+  ".agents/skills/drbe-stack/references/web.md"
+  ".claude/skills/drbe-ODD-methodology/SKILL.md"
+  ".claude/skills/drbe-git-flow/SKILL.md"
+  ".claude/skills/drbe-stack/SKILL.md"
+  ".claude/skills/drbe-stack/assets/cpp/.clangd"
+  ".claude/skills/drbe-stack/assets/cpp/CMakeLists.txt"
+  ".claude/skills/drbe-stack/assets/cpp/CMakePresets.json"
+  ".claude/skills/drbe-stack/assets/deploy/app.service"
+  ".claude/skills/drbe-stack/assets/deploy/compose.yaml"
+  ".claude/skills/drbe-stack/assets/python/logger.py"
+  ".claude/skills/drbe-stack/assets/python/paths.py"
+  ".claude/skills/drbe-stack/assets/python/pyproject.toml"
+  ".claude/skills/drbe-stack/assets/python/runtime.py"
+  ".claude/skills/drbe-stack/assets/typescript/logger.ts"
+  ".claude/skills/drbe-stack/assets/typescript/paths.ts"
+  ".claude/skills/drbe-stack/assets/typescript/runtime.ts"
+  ".claude/skills/drbe-stack/assets/typescript/tsconfig.json"
+  ".claude/skills/drbe-stack/assets/typescript/vite.config.ts"
+  ".claude/skills/drbe-stack/references/cpp.md"
+  ".claude/skills/drbe-stack/references/deploy.md"
+  ".claude/skills/drbe-stack/references/python.md"
+  ".claude/skills/drbe-stack/references/typescript.md"
+  ".claude/skills/drbe-stack/references/web.md"
 )
 
 # Shared files: "<target>|<source in the template>|<comment style>".
@@ -105,8 +107,8 @@ download() {
   curl -fsSL "$BASE_URL/$file" -o "$TMP_DIR/$file" || die "could not download $BASE_URL/$file"
 }
 
-begin_mark() { if [ "$1" = "hash" ]; then echo "# BEGIN dramirezbe-template"; else echo "<!-- BEGIN dramirezbe-template -->"; fi; }
-end_mark() { if [ "$1" = "hash" ]; then echo "# END dramirezbe-template"; else echo "<!-- END dramirezbe-template -->"; fi; }
+begin_mark() { if [ "$1" = "hash" ]; then echo "# BEGIN drbe-template"; else echo "<!-- BEGIN drbe-template -->"; fi; }
+end_mark() { if [ "$1" = "hash" ]; then echo "# END drbe-template"; else echo "<!-- END drbe-template -->"; fi; }
 
 # Runs the installer of the latest release, so its file list always matches the files it downloads.
 install_latest_release() {
@@ -123,6 +125,38 @@ install_latest_release() {
     die "could not download the installer of release $tag"
   printf 'Using release %s\n' "$tag"
   TEMPLATE_BASE_URL="$base" bash "$TMP_DIR/install.sh"
+}
+
+# The template used to be named "dramirezbe". Retire those files so agents do not load every skill
+# twice, and rename the block markers so the blocks are refreshed instead of appended again.
+migrate_legacy_names() {
+  local file old entry target source style
+  for file in "${TEMPLATE_FILES[@]}"; do
+    old="${file//drbe-/dramirezbe-}"
+    if [ "$old" != "$file" ] && [ -f "$old" ] && [ ! -L "$old" ]; then
+      mv "$old" "$old.bak-$STAMP"
+      log "retired" "$old (renamed to $old.bak-$STAMP)"
+    fi
+  done
+  # Subagent files generated per session under the old names.
+  for old in .claude/agents/dramirezbe-agents-*.md .codex/agents/dramirezbe-agents-*.toml \
+    .opencode/agents/dramirezbe-agents-*.md .pi/agents/dramirezbe-agents-*.md; do
+    if [ -f "$old" ] && [ ! -L "$old" ]; then
+      mv "$old" "$old.bak-$STAMP"
+      log "retired" "$old (renamed to $old.bak-$STAMP)"
+    fi
+  done
+  for entry in "${BLOCK_FILES[@]}"; do
+    IFS='|' read -r target source style <<<"$entry"
+    if [ -f "$target" ] && grep -q 'dramirezbe-template' "$target"; then
+      sed -E 's/^(# |<!-- )(BEGIN|END) dramirezbe-template( -->)?$/\1\2 drbe-template\3/' \
+        "$target" >"$TMP_DIR/markers.out"
+      if ! cmp -s "$TMP_DIR/markers.out" "$target"; then
+        cat "$TMP_DIR/markers.out" >"$target"
+        log "migrated" "$target (block markers renamed)"
+      fi
+    fi
+  done
 }
 
 # Template-owned file: create, keep if identical, or update with a backup.
@@ -233,6 +267,7 @@ main() {
   done
 
   printf 'Installing into %s\n' "$root"
+  migrate_legacy_names
   for file in "${TEMPLATE_FILES[@]}"; do
     install_template_file "$file"
   done

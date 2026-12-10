@@ -1,5 +1,5 @@
 ---
-name: dramirezbe-ODD-methodology
+name: drbe-ODD-methodology
 description: "Trigger: implement, fix, or redesign a component, resume a change, or write an ODD plan. Record the architecture, plan, and checklist, then wait for approval before implementing. Skip read-only reviews and Git-only tasks."
 when_to_use: >-
   Load this skill before implementing a software or hardware change, even if
@@ -9,12 +9,12 @@ when_to_use: >-
   Also use it to create or update an ODD plan or document completed work
   retrospectively. Skip requests that only ask for an explanation, a read-only
   review, a comparison without an ODD plan, or a commit, push, or merge.
-  If the request combines implementation and Git operations, also use dramirezbe-git-flow.
+  If the request combines implementation and Git operations, also use drbe-git-flow.
 ---
 
 # ODD by module
 
-Work in short cycles: **Explore → Plan → Implement → Verify**. Use this cycle for changes of any size unless the user asks you not to. If the request is only to analyze or review, do not modify files. If the user only asks for the ODD artifact, write it without implementing the change. For Git branches, commits, and pull requests, follow [dramirezbe-git-flow](../dramirezbe-git-flow/SKILL.md).
+Work in short cycles: **Explore → Plan → Implement → Verify**. Use this cycle for changes of any size unless the user asks you not to. If the request is only to analyze or review, do not modify files. If the user only asks for the ODD artifact, write it without implementing the change. For Git branches, commits, and pull requests, follow [drbe-git-flow](../drbe-git-flow/SKILL.md).
 
 ```mermaid
 flowchart TD

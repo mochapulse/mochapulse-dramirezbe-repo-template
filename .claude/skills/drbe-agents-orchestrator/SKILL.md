@@ -1,10 +1,10 @@
 ---
-name: dramirezbe-agents-orchestrator
+name: drbe-agents-orchestrator
 description: "Trigger: turn an idea into an implemented change with subagents. The main chat acts as orchestrator: explores in parallel, writes the ODD plan, gets approval, decides what can run in parallel, prepares one workstation per branch in /tmp, launches implementers and independent reviewers, and integrates locally. Skip pure questions, read-only reviews and Git-only tasks."
 when_to_use: >-
   Load this skill when the user brings an idea, feature or fix that needs exploring, planning and
-  implementing, and subagents are available (dramirezbe-agents-explorer, -implementer, -reviewer).
-  Use it together with dramirezbe-ODD-methodology (plans and approval) and dramirezbe-git-flow
+  implementing, and subagents are available (drbe-agents-explorer, -implementer, -reviewer).
+  Use it together with drbe-ODD-methodology (plans and approval) and drbe-git-flow
   (branches, commits, integration). Skip it when the user asks for an explanation, a review only,
   or a commit, push or merge only.
 ---
@@ -62,7 +62,7 @@ Before the first delegation of the session:
    (`AskUserQuestion` in Claude Code); otherwise ask in plain text. Keep the answer for the whole
    session.
 
-3. **Write the platform's agent files** from `.agents/roles/dramirezbe-agents-*.md`, the single
+3. **Write the platform's agent files** from `.agents/roles/drbe-agents-*.md`, the single
    source of truth: copy each role's body unchanged, translate its frontmatter (`profile`,
    `isolation`) as the reference says, and apply the chosen models the way the reference says
    (per spawn where the platform allows it, in the file otherwise). Never edit the roles to suit a
@@ -72,7 +72,7 @@ Before the first delegation of the session:
    skill, and do not substitute a generic agent.
 
 4. **Check the prerequisites** the reference lists (for example the pi extension, or permission to
-   work in `/tmp/dramirezbe-agents/`) and tell the user about anything missing before starting.
+   work in `/tmp/drbe-agents/`) and tell the user about anything missing before starting.
    On Claude Code this includes suggesting that the user remove the `Co-Authored-By` attribution and
    then restart Claude Code, as the reference explains.
 
@@ -116,10 +116,10 @@ the user.
 
 ```gitignore
 # Subagent files generated per session from .agents/roles/
-.claude/agents/dramirezbe-agents-*.md
-.codex/agents/dramirezbe-agents-*.toml
-.opencode/agents/dramirezbe-agents-*.md
-.pi/agents/dramirezbe-agents-*.md
+.claude/agents/drbe-agents-*.md
+.codex/agents/drbe-agents-*.toml
+.opencode/agents/drbe-agents-*.md
+.pi/agents/drbe-agents-*.md
 ```
 
 ## 1. Explore the idea in parallel
@@ -135,7 +135,7 @@ Split the idea into independent questions and send one explorer per question, al
 
 ## 2. Write the ODD plan
 
-Follow dramirezbe-ODD-methodology. In addition, for every task record what parallel execution will
+Follow drbe-ODD-methodology. In addition, for every task record what parallel execution will
 need, so the decision in step 4 is grounded and reviewable:
 
 ```markdown
@@ -187,7 +187,7 @@ Plan branch: feat/<topic>  (from main at <sha>)
 - Wave 1: T1, T3 — independent: T1 touches src/io/, T3 touches docs/.
 - Wave 2: T2 — depends on T1.
 - Serialized: T4 after T2 — both touch hw:hackrf.
-Workstations: /tmp/dramirezbe-agents/<repo>/<branch-slug>/
+Workstations: /tmp/drbe-agents/<repo>/<branch-slug>/
 ```
 
 Show the waves to the user in two or three lines, then proceed.
@@ -202,7 +202,7 @@ instead of working around it. If it only changes which tasks can run together, u
 
 ## 6. Create branches and workstations
 
-Follow dramirezbe-git-flow for names and for refreshing `main`.
+Follow drbe-git-flow for names and for refreshing `main`.
 
 1. **Plan branch.** In the main checkout, create `<type>/<topic>` from an up-to-date `main` (if
    the repository has no remote, skip the fetch, use the local `main` and tell the user), once
@@ -214,7 +214,7 @@ Follow dramirezbe-git-flow for names and for refreshing `main`.
 2. **Task branches.** For each task in the wave, create `<type>/<topic>-t<N>` from the current head
    of the plan branch. Record that commit as the task's **base SHA**.
 3. **Workstations.** Give each task branch its own working copy under
-   `/tmp/dramirezbe-agents/<repo-name>/<branch-slug>/`, using `git worktree add <path> <branch>`.
+   `/tmp/drbe-agents/<repo-name>/<branch-slug>/`, using `git worktree add <path> <branch>`.
    Worktrees share the repository's history, so task branches are visible to you for local
    integration without any push. Use a full `git clone` instead only when a task needs isolated
    git config or hooks.
@@ -224,7 +224,7 @@ Follow dramirezbe-git-flow for names and for refreshing `main`.
 
 `/tmp` may be RAM-backed and is cleared on reboot. Branches survive (they live in the main
 repository); uncommitted work does not. If space is tight, use another root such as
-`~/.cache/dramirezbe-agents/` and say so.
+`~/.cache/drbe-agents/` and say so.
 
 Make sure the platform allows the subagents to work in that path (for example, add it as an
 allowed directory), and tell subagents to use absolute paths or `git -C <path>`.
@@ -321,7 +321,7 @@ Report each verdict to the user as the reviewer wrote it. Do not soften, reinter
 3. Update the ODD plan: check off verified tasks and record the evidence and the final verdict.
 4. Remove the workstations of integrated tasks (`git worktree remove`). Never delete branches.
 5. Report to the user: what changed, the verdicts, what remains. Push, pull requests and merges to
-   `main` follow dramirezbe-git-flow and happen only when the user asks.
+   `main` follow drbe-git-flow and happen only when the user asks.
 
 ## Rules
 

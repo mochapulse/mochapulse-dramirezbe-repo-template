@@ -1,5 +1,5 @@
 ---
-name: dramirezbe-agents-explorer
+name: drbe-agents-explorer
 description: Read-only investigator. Answers one scoped question about the codebase, its docs or its runtime behavior, and returns compressed, cited findings for the orchestrator. Never edits.
 profile: read-only
 ---
