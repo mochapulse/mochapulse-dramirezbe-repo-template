@@ -8,6 +8,10 @@ You may use these skills when relevant. Existing repository instructions still a
   commits, pushes, and pull requests against `main`, and manage `VERSION`, tags, and releases.
 - **[dramirezbe-stack](.agents/skills/dramirezbe-stack/SKILL.md)** — preferred layout, entry points,
   tools, stack, logger, and deployment for new projects.
+- **[dramirezbe-agents-orchestrator](.agents/skills/dramirezbe-agents-orchestrator/SKILL.md)** — turn
+  an idea into an implemented change with subagents: parallel exploration, ODD plan, one
+  workstation per branch in `/tmp`, implementers and independent reviewers. The subagent roles are
+  defined once in `.agents/roles/dramirezbe-agents-*.md`.
 
 ## Language
 

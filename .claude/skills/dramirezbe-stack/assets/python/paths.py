@@ -1,18 +1,24 @@
 """Filesystem paths. Everything the program writes lives under ``~/.<package>``.
 
 Resolve every path here and nowhere else. Nothing is created at import time: call
-``ensure_dirs()`` once at startup.
+``ensure_dirs()`` once at startup. Set ``<PACKAGE>_HOME`` (upper case) to use another directory,
+as tests and development runs must do until the program is production-ready.
 """
 
+import os
 from pathlib import Path
 
 PROGRAM = "<package>"
 # Use f".{PROGRAM}-config" when the program also keeps a project-local ".<package>/" folder.
 _HOME_NAME = f".{PROGRAM}"
+HOME_ENV = f"{PROGRAM.upper()}_HOME"
 
 
 def home() -> Path:
-    """Return the program home directory, ``~/.<package>``."""
+    """Return the program home: ``$<PACKAGE>_HOME`` when set, otherwise ``~/.<package>``."""
+    override = os.environ.get(HOME_ENV)
+    if override:
+        return Path(override).expanduser()
     return Path.home() / _HOME_NAME
 
 

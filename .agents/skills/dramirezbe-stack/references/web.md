@@ -24,10 +24,16 @@ src/
 
 | Data | Use |
 |------|-----|
-| Little data: projects, settings, metadata | SQLite, one file whose path comes from `config/paths.py` |
+| Little data: projects, settings, metadata | SQLite through SQLModel, one file whose path comes from `config/paths.py` |
 | Time series: measurements, events with timestamps | PostgreSQL with TimescaleDB, as hypertables |
 
-A project may use both. Do not store time series in SQLite. No ORM is mandated; ask when the choice
-matters. Schema changes are versioned migrations committed to the repository.
+A project may use both. Do not store time series in SQLite.
+
+SQLite access goes through SQLModel, and schema changes are Alembic migrations committed to the
+repository. Install both with `uv add sqlmodel alembic`. For PostgreSQL no ORM is mandated; ask when
+the choice matters. Its schema changes are versioned migrations too.
+
+In general, prefer a maintained library installed with uv over hand-written standard library code
+when one is the usual choice, and ask when the choice matters.
 
 Deployment: [deploy](deploy.md).
