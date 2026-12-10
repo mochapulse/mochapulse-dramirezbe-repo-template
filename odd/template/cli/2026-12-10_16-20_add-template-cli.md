@@ -39,7 +39,7 @@ The CLI stores no data of its own, so it creates no `~/.drbe`.
 
 1. T1 records the installed version, which T3 needs.
 2. T2 creates the package; T3 adds the commands on top of it.
-3. T4 documents it. Release as 0.2.0.
+3. T4 documents it. Release as 0.3.0.
 
 Proposed decisions (change them before approving if you disagree):
 
