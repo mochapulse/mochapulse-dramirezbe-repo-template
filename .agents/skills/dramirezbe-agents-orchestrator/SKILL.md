@@ -25,14 +25,19 @@ flowchart TD
     P --> L{"3. Plan good enough? (user + orchestrator)"}
     L -->|Gaps: targeted explorers| X
     L -->|User asks for changes| P
-    L -->|User approves| E["4. Implementation exploration in parallel"]
-    E --> D["5. Decide waves, branches and workstations"]
-    D --> W["6. Create branches and /tmp workstations"]
+    L -->|User approves| D["4. Decide waves, branches and workstations"]
+    D --> E["5. Implementation exploration for this wave"]
+    E --> W["6. Create branches and /tmp workstations"]
     W --> M["7. Launch implementers, wait for reports"]
     M --> R["8. Launch independent reviewers"]
     R -->|FAIL| M
-    R -->|PASS| G["9. Integrate locally, final review, report"]
+    R -->|PASS| G["9. Integrate locally"]
+    G -->|Next wave| E
+    G -->|Last wave done| F["Final review, report"]
 ```
+
+Steps 5 to 9 are a cycle that runs once per wave: explore the wave, create its workstations, launch
+its implementers, review and integrate, then start the next wave.
 
 ## 0. Session start: platform, agents and models
 
@@ -68,6 +73,8 @@ Before the first delegation of the session:
 
 4. **Check the prerequisites** the reference lists (for example the pi extension, or permission to
    work in `/tmp/dramirezbe-agents/`) and tell the user about anything missing before starting.
+   On Claude Code this includes suggesting that the user remove the `Co-Authored-By` attribution and
+   then restart Claude Code, as the reference explains.
 
 5. **Dry-run every role.** Launch the three subagents at once, each with its session model, and
    the task `DRY-RUN: throw the dice and tell me which model you are.` Each role's prompt tells it
@@ -81,6 +88,10 @@ Before the first delegation of the session:
      one chosen for the role. The subagent's own `model:` line is a secondary signal: a model can
      misreport its own name, so a mismatch there alone is a warning, not a failure.
    - **Role:** the `DRY-RUN` line names the right role, which shows the right agent file was used.
+
+   Fill the `Platform-reported` column only with what the platform itself shows for that subagent,
+   never with the model you requested on the spawn call. If the platform shows no model, write
+   `not shown` and rely on the other signals.
 
    Show the user one table, then continue only if every role passed:
 
@@ -116,13 +127,17 @@ Split the idea into independent questions and send one explorer per question, al
 ## 2. Write the ODD plan
 
 Follow dramirezbe-ODD-methodology. In addition, for every task record what parallel execution will
-need, so the decision in step 5 is grounded and reviewable:
+need, so the decision in step 4 is grounded and reviewable:
 
 ```markdown
 - [ ] T2 — Expected result. Criterion: how to verify it.
   Depends on: T1          (or "none")
   Touches: src/io/, tests/test_io.py, hw:hackrf
 ```
+
+Every code task's criterion includes the stack's full standard checks for the language, format
+check included (for Python: `pytest`, `ruff check`, `ruff format --check` and `mypy`), in addition
+to the checks specific to the task.
 
 `Touches` lists the files, folders and shared resources (hardware, ports, databases, generated
 files, lockfiles) the task will change or occupy. Write it from the explorers' findings, not from
@@ -139,16 +154,9 @@ Present the plan, its path and its open questions. Loop until the user approves:
 
 Implementation starts only after explicit approval of the current revision, as the ODD skill says.
 
-## 4. Implementation exploration in parallel
+## 4. Decide waves, branches and workstations
 
-After approval, send explorers in parallel, typically one per task or per group of tasks in the
-same area, to gather what each implementer will need: exact files and symbols to change, callers,
-tests and how to run them, setup steps, and anything that contradicts the plan. If an explorer
-finds the plan is wrong, go back to step 3 instead of working around it.
-
-## 5. Decide waves, branches and workstations
-
-Decide, by judgment from the plan and the explorers' findings, which tasks run together.
+Decide, by judgment from the plan and the explorers' findings so far, which tasks run together.
 
 Two tasks can run in parallel only if all of these hold:
 
@@ -175,11 +183,20 @@ Workstations: /tmp/dramirezbe-agents/<repo>/<branch-slug>/
 
 Show the waves to the user in two or three lines, then proceed.
 
+## 5. Implementation exploration in parallel
+
+At the start of each wave, before creating its workstations, send explorers in parallel, typically
+one per task or per group of tasks in the same area, to gather what each implementer of this wave
+will need: exact files and symbols to change, callers, tests and how to run them, setup steps, and
+anything that contradicts the plan. If an explorer finds the plan is wrong, go back to step 3
+instead of working around it. If it only changes which tasks can run together, update the waves.
+
 ## 6. Create branches and workstations
 
 Follow dramirezbe-git-flow for names and for refreshing `main`.
 
-1. **Plan branch.** In the main checkout, create `<type>/<topic>` from an up-to-date `main`, once
+1. **Plan branch.** In the main checkout, create `<type>/<topic>` from an up-to-date `main` (if
+   the repository has no remote, skip the fetch, use the local `main` and tell the user), once
    per plan, and stay on it: the main checkout is your integration copy. Commit the approved ODD
    plan there, with its recorded authorization and its `Execution` section
    (`docs(odd): plan <topic>`). Every workstation is created from this branch, so every subagent
@@ -219,6 +236,10 @@ Wait for every report of the wave. For each:
 - `PARTIAL` or `BLOCKED`: read why. Fix the cause (missing context, wrong plan, environment) and
   relaunch, or go back to step 3 with the user if the plan must change.
 
+**Changing a task's boundary.** You may extend a task's `Touches` without asking only when no task
+in flight touches the added paths and the task's scope and criteria stay the same. Record the change
+in the plan and tell the user. Any other boundary change goes back to the user before you relaunch.
+
 ## 8. Launch independent reviewers
 
 For each finished task, create a separate review workstation fixed at the task's head commit
@@ -238,6 +259,11 @@ Treat the verdict as final for this round:
   workstation. After two failed rounds on the same task, stop and
   bring it to the user.
 - `BLOCKED`: fix the missing input and relaunch.
+
+**Major findings on a `PASS`.** The verdict stays the reviewer's, but before integrating a `PASS`
+that reports major findings, show them to the user and let them choose: a follow-up task now, a task
+in a later plan revision, or accepting them as known issues recorded in the plan. This applies to
+the final review too.
 
 Report each verdict to the user as the reviewer wrote it. Do not soften, reinterpret or overrule it.
 
@@ -260,6 +286,11 @@ Report each verdict to the user as the reviewer wrote it. Do not soften, reinter
 - Approving a plan in this flow authorizes local commits on the plan and task branches (the
   implementers' per-feature commits and your integration merges). It does not authorize pushes,
   pull requests or merges to `main`.
+- Your own commits and merges follow the trailer style of the repository's recent history
+  (`git log`). The history wins over the platform's default attribution: do not add a
+  `Co-Authored-By` or similar trailer the repository does not use, unless the user asks for it.
+- Use absolute paths or `git -C <path>` for your own commands too. Do not `cd` away from the
+  repository root: your shell is the user's shell, and the next command starts where you left it.
 - Subagents never push. Only you integrate, and only locally until the user asks for more.
 - Keep each subagent's input minimal and specific. More context is not better context.
 - Never let a reviewer see your reasoning, the user conversation or an implementer report.

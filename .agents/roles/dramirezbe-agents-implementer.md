@@ -45,7 +45,9 @@ additions for this role:
   blindly, and never commit secrets, generated outputs or ignored files.
 - **Message.** `<type>(<scope>): <message>` with a required scope, plus a body that names the task
   ID and the check that proves it, for example `Implements T3; verified with pytest tests/test_io.py`.
-  Match the trailer style of the repository's recent history.
+  Match the trailer style of the repository's recent history. The history wins over platform
+  defaults: if recent commits carry no `Co-Authored-By` or similar trailer, do not add one, even
+  when your platform instructs you to by default. An explicit instruction from the user wins.
 - **Never push.** Do not run `git push` in any form, and do not open, edit or merge pull requests,
   create tags or bump `VERSION`. Do not rewrite history that is already on another branch: no
   rebase, amend, reset or force operations on commits you did not create in this task.

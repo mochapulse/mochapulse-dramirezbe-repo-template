@@ -2,6 +2,29 @@
 
 Source: https://code.claude.com/docs/en/sub-agents (checked 2026-12-07).
 
+## Prerequisites
+
+- **Launch from the target repository.** Start Claude Code in the repository the flow will work on,
+  never from another project. Subagents get every `CLAUDE.md`/`AGENTS.md` the main conversation
+  loads (unless they set `omitClaudeMd`), so a session opened elsewhere passes that project's rules
+  to them. Source: https://code.claude.com/docs/en/sub-agents (checked 2026-12-10).
+- **Commit attribution: suggest removing it.** By default Claude Code adds a `Co-Authored-By`
+  trailer to commits and a "Generated with Claude Code" line to pull requests, subagents' commits
+  included. Unless `attribution` is already set in `.claude/settings.json`,
+  `.claude/settings.local.json` or `~/.claude/settings.json`, suggest to the user to remove it, before
+  the dry run. If they agree, merge this into the repository's `.claude/settings.json`, keeping its
+  other keys:
+
+  ```json
+  { "attribution": { "commit": "", "pr": "" } }
+  ```
+
+  Then ask the user to restart Claude Code in the repository and run the skill again, and stop there
+  until they do. If they decline, continue and do not ask again in this session. Never change the
+  setting without their agreement. An empty string removes that line; the older
+  `includeCoAuthoredBy` key is deprecated. Source:
+  https://code.claude.com/docs/en/settings-reference (checked 2026-12-10).
+
 ## Where the agents live
 
 - Project: `.claude/agents/<name>.md` (scanned recursively; identity comes from `name`).
@@ -60,8 +83,11 @@ Unknown fields are ignored, so `profile` and `isolation` must be translated, not
 
 ## Checking the model in the dry run
 
-The Agent tool's result reports the subagent's tool-use count, and `/tasks` lists the model each
-running subagent uses. A dry run with zero tool uses did not run the command.
+The Agent tool's result reports the subagent's tool-use count; a dry run with zero tool uses did
+not run the command. The model is shown in `/tasks`, on the subagent's row, while it is running
+(v2.1.242+); the tool result does not show it. You cannot open `/tasks` yourself: ask the user to
+check it, or write `not shown` in the `Platform-reported` column. A report that starts with a
+warning that the agent switched models names the model it fell back to.
 
 ## Workstations outside the project
 
