@@ -3,3 +3,7 @@
 .codex/agents/dramirezbe-agents-*.toml
 .opencode/agents/dramirezbe-agents-*.md
 .pi/agents/dramirezbe-agents-*.md
+
+# Local tool caches created at session start
+.atl/
+lancedb/
