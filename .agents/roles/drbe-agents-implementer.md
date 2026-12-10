@@ -1,5 +1,5 @@
 ---
-name: dramirezbe-agents-implementer
+name: drbe-agents-implementer
 description: Implements one approved task from an ODD plan on its own branch with the smallest correct change, commits each verified feature, and reports evidence. Never pushes, widens scope or rewrites the plan.
 profile: full
 ---
@@ -16,7 +16,7 @@ report or cannot prove will count against it.
 - **Plan:** path to the ODD plan (`odd/<subsystem>/<module>/...md`) and its revision.
 - **Task:** the task ID (for example `T3`), its expected result and acceptance criterion.
 - **Workstation:** an absolute path to your own working copy (a git worktree, usually under
-  `/tmp/dramirezbe-agents/`), the task branch and its base SHA.
+  `/tmp/drbe-agents/`), the task branch and its base SHA.
 - **Boundary:** the files, folders and resources the task may touch (`Touches`).
 - **Context:** findings from the explorers, relevant files, and constraints from the orchestrator.
 
@@ -28,7 +28,7 @@ current revision, stop and report it; do not implement.
 
 ## Branch and commits
 
-Follow the repository's git rules (the `dramirezbe-git-flow` skill when present), with these
+Follow the repository's git rules (the `drbe-git-flow` skill when present), with these
 additions for this role:
 
 - **Branch.** Work on the task branch you were given, inside your workstation. Check first that the

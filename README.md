@@ -21,7 +21,7 @@ is touched.
 To install a specific release, point both the script and its downloads at the tag:
 
 ```bash
-BASE=https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/v0.1.3
+BASE=https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/v0.2.0
 curl -fsSL "$BASE/installation/install.sh" | TEMPLATE_BASE_URL="$BASE" bash
 ```
 
@@ -29,10 +29,10 @@ curl -fsSL "$BASE/installation/install.sh" | TEMPLATE_BASE_URL="$BASE" bash
 
 | Skill | Use |
 |-------|-----|
-| `dramirezbe-ODD-methodology` | Plan, implement and verify a change |
-| `dramirezbe-git-flow` | Branches, commits, pull requests, versions and releases |
-| `dramirezbe-stack` | Preferred layout, tools, stack, logger and deployment |
-| `dramirezbe-agents-orchestrator` | Turn an idea into a change with explorer, implementer and reviewer subagents |
+| `drbe-ODD-methodology` | Plan, implement and verify a change |
+| `drbe-git-flow` | Branches, commits, pull requests, versions and releases |
+| `drbe-stack` | Preferred layout, tools, stack, logger and deployment |
+| `drbe-agents-orchestrator` | Turn an idea into a change with explorer, implementer and reviewer subagents |
 
 Skills go in `.agents/skills/` and `.claude/skills/`, and the subagent roles in `.agents/roles/`. A
 `VERSION` file is created if the repository has none.

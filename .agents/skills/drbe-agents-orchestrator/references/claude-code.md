@@ -50,12 +50,12 @@ Markdown with YAML frontmatter; the body is the system prompt. Copy the body of
 
 ```markdown
 ---
-name: dramirezbe-agents-reviewer
+name: drbe-agents-reviewer
 description: <copy from the role>
 tools: Read, Grep, Glob, Bash
 omitClaudeMd: true
 ---
-<body of .agents/roles/dramirezbe-agents-reviewer.md>
+<body of .agents/roles/drbe-agents-reviewer.md>
 ```
 
 | Role field | Claude Code |
@@ -100,7 +100,7 @@ warning that the agent switched models names the model it fell back to.
 
 ## Workstations outside the project
 
-- `/tmp/dramirezbe-agents/` is outside the working directory: add it with `--add-dir` at launch or
+- `/tmp/drbe-agents/` is outside the working directory: add it with `--add-dir` at launch or
   under `permissions.additionalDirectories` in `.claude/settings.local.json`, or expect permission
   prompts.
 - The Bash tool resets the working directory outside the project after each command, so every

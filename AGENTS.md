@@ -2,16 +2,16 @@
 
 You may use these skills when relevant. Existing repository instructions still apply.
 
-- **[dramirezbe-ODD-methodology](.agents/skills/dramirezbe-ODD-methodology/SKILL.md)** — plan,
+- **[drbe-ODD-methodology](.agents/skills/drbe-ODD-methodology/SKILL.md)** — plan,
   implement, and verify a change, or resume an existing ODD plan.
-- **[dramirezbe-git-flow](.agents/skills/dramirezbe-git-flow/SKILL.md)** — prepare branches,
+- **[drbe-git-flow](.agents/skills/drbe-git-flow/SKILL.md)** — prepare branches,
   commits, pushes, and pull requests against `main`, and manage `VERSION`, tags, and releases.
-- **[dramirezbe-stack](.agents/skills/dramirezbe-stack/SKILL.md)** — preferred layout, entry points,
+- **[drbe-stack](.agents/skills/drbe-stack/SKILL.md)** — preferred layout, entry points,
   tools, stack, logger, and deployment for new projects.
-- **[dramirezbe-agents-orchestrator](.agents/skills/dramirezbe-agents-orchestrator/SKILL.md)** — turn
+- **[drbe-agents-orchestrator](.agents/skills/drbe-agents-orchestrator/SKILL.md)** — turn
   an idea into an implemented change with subagents: parallel exploration, ODD plan, one
   workstation per branch in `/tmp`, implementers and independent reviewers. The subagent roles are
-  defined once in `.agents/roles/dramirezbe-agents-*.md`.
+  defined once in `.agents/roles/drbe-agents-*.md`.
 
 ## Language
 

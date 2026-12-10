@@ -16,10 +16,10 @@ TOML. `name`, `description` and `developer_instructions` are required. Put the b
 `.agents/roles/<name>.md` in `developer_instructions`:
 
 ```toml
-name = "dramirezbe-agents-reviewer"
+name = "drbe-agents-reviewer"
 description = "<copy from the role>"
 developer_instructions = """
-<body of .agents/roles/dramirezbe-agents-reviewer.md>
+<body of .agents/roles/drbe-agents-reviewer.md>
 """
 ```
 
@@ -39,13 +39,13 @@ Resolution order: the agent file's `model`, then the model requested at spawn ti
 
 - Leave `model` and `model_reasoning_effort` out of the agent files.
 - Ask for the model when you delegate, in the request itself, for example: "Spawn
-  dramirezbe-agents-implementer with model <model> and reasoning effort high for task T2 ...".
+  drbe-agents-implementer with model <model> and reasoning effort high for task T2 ...".
 - If a request cannot carry the model, set the `model` line in the agent file for the session
   instead.
 
 ## Launching and parallelism
 
-- Delegate in plain language ("spawn one dramirezbe-agents-explorer per folder, in parallel, and
+- Delegate in plain language ("spawn one drbe-agents-explorer per folder, in parallel, and
   wait for all of them"). Codex spawns, routes follow-ups and closes the threads.
 - `/subagents` in the CLI switches between agent threads.
 - Concurrency cap: `[agents] max_concurrent_threads_per_session` in `config.toml`.
@@ -58,7 +58,7 @@ subagent's self-report, and tell the user the model check is weaker on this plat
 
 ## Workstations outside the project
 
-- Subagents inherit the parent's sandbox. Writing to `/tmp/dramirezbe-agents/` needs a sandbox mode
+- Subagents inherit the parent's sandbox. Writing to `/tmp/drbe-agents/` needs a sandbox mode
   that allows it. Not verified: whether the default workspace-write sandbox includes `/tmp`; check
   the configuration reference for writable roots before the first parallel run.
 - Use absolute paths or `git -C <workstation>` in every command.

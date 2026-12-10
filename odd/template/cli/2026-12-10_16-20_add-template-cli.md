@@ -29,9 +29,9 @@ which skills to install, uninstalling, and committing in the target repository.
 
 ### Architectural impact
 
-New Python subsystem in this repository, following dramirezbe-stack (uv, Typer, pytest, ruff, strict
+New Python subsystem in this repository, following drbe-stack (uv, Typer, pytest, ruff, strict
 mypy, version read from `VERSION`). The installer gains one duty: record the installed template
-version in `.agents/dramirezbe-template.version`. The `curl` installation keeps working.
+version in `.agents/drbe-template.version`. The `curl` installation keeps working.
 
 The CLI stores no data of its own, so it creates no `~/.drbe`.
 
@@ -39,7 +39,7 @@ The CLI stores no data of its own, so it creates no `~/.drbe`.
 
 1. T1 records the installed version, which T3 needs.
 2. T2 creates the package; T3 adds the commands on top of it.
-3. T4 documents it. Release as 0.2.0.
+3. T4 documents it. Release as 0.3.0.
 
 Proposed decisions (change them before approving if you disagree):
 
@@ -54,7 +54,7 @@ Proposed decisions (change them before approving if you disagree):
 ### Task checklist
 
 - [ ] T1 — The installer writes the template version it installed to
-  `.agents/dramirezbe-template.version`.
+  `.agents/drbe-template.version`.
   Criterion: installing from `TEMPLATE_BASE_URL=file://...` into an empty repository creates the file
   with the content of the template's `VERSION`; the repository's own `VERSION` is not overwritten.
   Depends on: none

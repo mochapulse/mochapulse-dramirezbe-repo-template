@@ -1,12 +1,12 @@
 ---
-name: dramirezbe-stack
+name: drbe-stack
 description: "Trigger: start a project, add a subsystem, scaffold code, choose a tool, database, layout, entry point, logger, or deployment method. Applies the preferred layout, tools, stack, logger, language, and version rules. Skip when an existing repository's own conventions already answer the question."
 when_to_use: >-
   Load this skill before creating a new project or subsystem, or when choosing
   tools or infrastructure. Examples: “start a FastAPI service,” “add a React
   dashboard,” “set up the C++ build,” “add the logger,” “how should I deploy
   this?”, “where does the entry point go?” Skip pure reviews, explanations,
-  and Git-only tasks. Combine with dramirezbe-ODD-methodology when the work is
+  and Git-only tasks. Combine with drbe-ODD-methodology when the work is
   more than a trivial change.
 ---
 
@@ -22,7 +22,7 @@ conventions win; never migrate layout, tools, or language unless asked.
   only when the user says so explicitly. A user interface in Spanish is exempt: its visible text may
   be Spanish, while its code and comments stay English. Do not translate existing code unasked.
 - **Version.** The `VERSION` file at the repository root is the only source of the version (see
-  [dramirezbe-git-flow](../dramirezbe-git-flow/SKILL.md)). Manifests read it; they never hold a literal
+  [drbe-git-flow](../drbe-git-flow/SKILL.md)). Manifests read it; they never hold a literal
   version, and subsystems have no versions of their own. Each reference shows how.
 - **Subsystems.** One subsystem is `src/<package>/` for every language (C/C++ may use `src/` with
   the layout in [cpp](references/cpp.md)). Typical folders: `config/`, `lib/`, one folder per
@@ -41,7 +41,7 @@ conventions win; never migrate layout, tools, or language unless asked.
   (for example `ITEMS_API_HOME`); tests set it to a temporary directory and manual runs point it at
   a temporary or git-ignored folder. Exercise the real `~/.<program>` only when the program is
   ready, or mature enough, for production, and say so explicitly in the plan or the task. A
-  published GitHub release (see [dramirezbe-git-flow](../dramirezbe-git-flow/SKILL.md)) is enough
+  published GitHub release (see [drbe-git-flow](../drbe-git-flow/SKILL.md)) is enough
   to treat the released version as mature; before the first release, assume it is not. Small
   development tasks and their acceptance criteria never need it.
 - **Logger.** Use the logger in `assets/` and never `print` or bare `console.log`. Copy it into
