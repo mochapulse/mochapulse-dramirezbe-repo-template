@@ -260,10 +260,38 @@ For each finished task, create a separate review workstation fixed at the task's
 Never pass the implementer's report, your own summary, hints about what to check, or the verdict
 you expect. Never launch the reviewer as a fork or with access to this conversation.
 
-**Record every round in the plan.** As soon as a reviewer reports, add a line under
-`Evidence and outstanding work`: task, round, commit range, verdict and one short sentence per
-blocker or major finding. Commit it on the plan branch before acting on the verdict, so the history
-survives if the session ends.
+**Record every round in the plan.** The plan is the trace of what was found and what was done about
+it. As soon as a reviewer reports, update this table under `Evidence and outstanding work`, one row
+per finding (one row with `-` for a round without findings):
+
+```markdown
+#### Review log
+| ID | Task | Round | Commit range | Verdict | Severity | Finding | Resolution |
+|---|---|---|---|---|---|---|---|
+| R1 | T1 | 1 | 1a2b3c4..5d6e7f8 | FAIL | blocker | concurrent first run corrupts the database | fixed in 9a0b1c2, confirmed in round 2 |
+```
+
+`Resolution` says what happened: `open`, `fixed in <sha>` (add `confirmed in round N` once a later
+review passes over it), `repeated in round N`, or `accepted by user (<date>)`. Include the user's
+decisions that changed how it was handled. Commit the table on the plan branch before acting on the
+verdict and again when a resolution changes, so the trace survives if the session ends.
+
+**Repeated findings.** Reviewers do not see earlier rounds, so comparing is your job. When a finding
+matches one already marked fixed, mark it `repeated`, and tell the implementer that the earlier fix
+(give its commit) did not work and a different approach is needed. If it comes back after that, stop
+and bring it to the user.
+
+**Accepted known issues.** When the user decides not to fix a finding, add it to the plan under
+`Goal and scope`, and commit it before the next review, so later reviewers do not fail the task for
+it:
+
+```markdown
+#### Accepted known issues
+- R3 — a title with invalid UTF-8 bytes crashes the command. Accepted by the user on <date>.
+```
+
+Only the user can accept an issue; never add one on your own. If it contradicts an acceptance
+criterion, change the criterion too, as a new plan revision.
 
 Treat the verdict as final for this round:
 
@@ -276,7 +304,7 @@ Treat the verdict as final for this round:
 
 **Major findings on a `PASS`.** The verdict stays the reviewer's, but before integrating a `PASS`
 that reports major findings, show them to the user and let them choose: a follow-up task now, a task
-in a later plan revision, or accepting them as known issues recorded in the plan. This applies to
+in a later plan revision, or accepting them as known issues (see above). This applies to
 the final review too.
 
 Report each verdict to the user as the reviewer wrote it. Do not soften, reinterpret or overrule it.
