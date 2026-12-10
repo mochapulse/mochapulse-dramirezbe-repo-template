@@ -93,10 +93,19 @@ Before the first delegation of the session:
    never with the model you requested on the spawn call. If the platform shows no model, write
    `not shown` and rely on the other signals.
 
-   Show the user one table, then continue only if every role passed:
+   **Report as soon as the last reply arrives, without waiting for the user to ask.** If the
+   subagents run in the background, the last completion notice is your cue: never answer it with
+   only a status line or end the turn without the report. The report has:
+
+   - one sentence saying whether all three agents work;
+   - this table, with what each one answered:
 
    | Role | Chosen model | Platform-reported | Self-reported | Dice | Terminal | Status |
    |---|---|---|---|---|---|---|
+
+   - what happens next.
+
+   Then, in the same turn, continue only if every role passed.
 
    On a failure, fix the agent file or the spawn parameters and rerun only that role. If it still
    fails, tell the user and do not start the subagent flow.

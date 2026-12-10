@@ -83,6 +83,11 @@ Unknown fields are ignored, so `profile` and `isolation` must be translated, not
 
 ## Checking the model in the dry run
 
+Launch the three dry runs in one message, in the foreground (`run_in_background: false`) if the
+Agent tool offers that parameter, so all the replies come back in the same turn. If they run in the
+background, each reply and completion notice arrives separately: after the third one, write the
+report right away.
+
 The Agent tool's result reports the subagent's tool-use count; a dry run with zero tool uses did
 not run the command. The model is shown in `/tasks`, on the subagent's row, while it is running
 (v2.1.242+); the tool result does not show it. You cannot open `/tasks` yourself: ask the user to
