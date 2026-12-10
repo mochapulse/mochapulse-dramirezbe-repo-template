@@ -21,7 +21,7 @@ is touched.
 To install a specific release, point both the script and its downloads at the tag:
 
 ```bash
-BASE=https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/v0.1.2
+BASE=https://raw.githubusercontent.com/mochapulse/mochapulse-dramirezbe-repo-template/v0.1.3
 curl -fsSL "$BASE/installation/install.sh" | TEMPLATE_BASE_URL="$BASE" bash
 ```
 
