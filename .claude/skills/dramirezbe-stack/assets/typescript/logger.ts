@@ -2,7 +2,7 @@
  * Cross-platform colored logger with caller context, the TypeScript twin of
  * `config/logger.py`.
  *
- * Self-contained: no dependency. Copy this file unchanged to
+ * Self-contained: no dependency. Copy this file, replacing placeholders only, to
  * `src/<package>/config/logger.ts`. The timestamp timezone is read from
  * `TIMEZONE` in the sibling `config/runtime.ts`; it defaults to
  * `America/Bogota` and falls back to UTC when the zone is unknown.

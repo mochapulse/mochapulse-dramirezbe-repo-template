@@ -53,8 +53,12 @@ conventions win; never migrate layout, tools, or language unless asked.
   prettier. C/C++ with CMake, presets, and clangd. No `requirements.txt`, no npm or yarn lockfile.
   Install scripts go in `install/`, deploy scripts in `cmd/`, systemd units in `daemon/`, and
   Dockerfiles in `container/`.
+- **Libraries.** When a maintained library is the usual choice for a job, install it with the
+  project's package manager (uv, pnpm) instead of writing the code by hand on the standard library.
+  Ask when the choice matters.
 - **Web stack.** Vite + React frontend, FastAPI backend. See [web](references/web.md).
-- **Data.** SQLite for projects with little data. PostgreSQL with TimescaleDB for time series.
+- **Data.** SQLite for projects with little data, accessed through SQLModel with Alembic migrations.
+  PostgreSQL with TimescaleDB for time series.
 - **Deployment.** Docker with Compose is recommended only for a web stack. If the project depends on
   USB, drivers, or peripherals, do not use Docker for any part of it: run daemons under systemd. See
   [deploy](references/deploy.md). It is a recommendation; follow the user if they choose otherwise.
@@ -73,7 +77,8 @@ Read only the ones for the language or concern at hand.
 
 ## Assets
 
-Copy a file and replace its `<project>`, `<package>`, and `<user>` placeholders.
+Copy a file and always replace its `<project>`, `<package>`, and `<user>` placeholders, including
+the ones in comments and docstrings.
 
 | Asset | Destination |
 |-------|-------------|
@@ -85,4 +90,5 @@ Copy a file and replace its `<project>`, `<package>`, and `<user>` placeholders.
 | `assets/deploy/compose.yaml` | repository root |
 | `assets/deploy/app.service` | `daemon/<package>.service` |
 
-Copy the loggers without edits. A new logger fix goes into this skill first, then into repositories.
+Apart from replacing the placeholders, copy the loggers without edits. A new logger fix goes into
+this skill first, then into repositories.
